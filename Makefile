@@ -9,6 +9,9 @@ IPK     := dist/dreaminator_$(VERSION)_all.ipk
 VU_BOX_ENV := GOOS=linux GOARCH=arm GOARM=7 CGO_ENABLED=0
 VU_BINARY  := dist/vuuno4kse/dreaminator
 VU_IPK     := dist/dreaminator_$(VERSION)_vuuno4kse.ipk
+H8_BOX_ENV := GOOS=linux GOARCH=arm GOARM=7 CGO_ENABLED=0
+H8_BINARY  := dist/h8/dreaminator
+H8_IPK     := dist/dreaminator_$(VERSION)_h8.ipk
 
 .PHONY: dev test web-test box ipk box-vuuno4kse ipk-vuuno4kse deploy logs icons ui-assets clean sim sim-logs sim-stop sim-reset docs plugin-unit plugin-test
 
@@ -46,6 +49,15 @@ box-vuuno4kse:
 ## ipk-vuuno4kse: separate ARMv7 package; never overwrites the DM520 build
 ipk-vuuno4kse: box-vuuno4kse
 	go run ./tools/mkipk -version $(VERSION) -arch vuuno4kse -binary $(VU_BINARY) -out $(VU_IPK)
+
+## box-h8: cross-compile for Zgemma H8 (Cortex-A7, 32-bit ARMv7)
+box-h8:
+	mkdir -p $(dir $(H8_BINARY))
+	$(H8_BOX_ENV) go build -trimpath -ldflags "$(LDFLAGS)" -o $(H8_BINARY) ./cmd/dreaminator
+
+## ipk-h8: installable package for Zgemma H8 (cortexa7hf-vfp)
+ipk-h8: box-h8
+	go run ./tools/mkipk -version $(VERSION) -arch cortexa7hf-vfp -binary $(H8_BINARY) -out $(H8_IPK)
 
 ## deploy: copy the package to the receiver over SSH and install it
 deploy: ipk

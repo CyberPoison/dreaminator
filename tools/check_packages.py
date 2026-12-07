@@ -58,5 +58,6 @@ def check(arch, machine):
 
 
 if __name__ == '__main__':
-    check('all', 8)           # EM_MIPS
-    check('vuuno4kse', 40)   # EM_ARM
+    check('all', 8)                  # EM_MIPS
+    check('vuuno4kse', 40)           # EM_ARM
+    check('cortexa7hf-vfp', 40)     # EM_ARM (Zgemma H8)

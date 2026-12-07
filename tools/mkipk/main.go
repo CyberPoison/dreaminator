@@ -57,7 +57,7 @@ exit 0
 func main() {
 	version := flag.String("version", "0.8.0-r1", "package version")
 	binary := flag.String("binary", "dist/dreaminator", "static receiver executable")
-	arch := flag.String("arch", "all", "package architecture: all (legacy DM520 MIPS) or vuuno4kse (ARMv7)")
+	arch := flag.String("arch", "all", "package architecture: all (legacy DM520 MIPS), vuuno4kse (ARMv7 Vu+), or cortexa7hf-vfp (ARMv7 Zgemma H8)")
 	initScript := flag.String("init", "packaging/dreaminator.init", "init script")
 	pluginDir := flag.String("plugins", "plugin", "directory of the Enigma2 plugin folders")
 	out := flag.String("out", "dist/dreaminator.ipk", "output file")
@@ -155,7 +155,7 @@ func validateBinary(data []byte, arch string) error {
 	switch arch {
 	case "all":
 		machine = elf.EM_MIPS
-	case "vuuno4kse":
+	case "vuuno4kse", "cortexa7hf-vfp":
 		machine = elf.EM_ARM
 	default:
 		return fmt.Errorf("unsupported package architecture %q", arch)

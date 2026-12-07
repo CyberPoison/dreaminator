@@ -87,7 +87,7 @@ jobs:
         run: make sim-stop
 
   packages:
-    name: DM520 and Vu+ release packages
+    name: DM520, Vu+ and Zgemma H8 release packages
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -98,15 +98,16 @@ jobs:
         with:
           go-version: '1.26.x'
           check-latest: true
-      - run: make ipk ipk-vuuno4kse
+      - run: make ipk ipk-vuuno4kse ipk-h8
       - name: Validate packaged binaries and artwork
         run: python3 tools/check_packages.py
-      - name: Smoke-test both CPUs
+      - name: Smoke-test all CPUs
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends qemu-user
           qemu-mipsel -cpu 4Kc dist/dreaminator -version
           qemu-arm -cpu cortex-a15 dist/vuuno4kse/dreaminator -version
+          qemu-arm -cpu cortex-a7 dist/h8/dreaminator -version
       - name: Stage release assets
         run: |
           mkdir -p dist/release
