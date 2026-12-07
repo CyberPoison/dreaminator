@@ -32,8 +32,8 @@ def files(data):
                 for m in archive if m.isfile()}
 
 
-def check(arch, machine):
-    path = ROOT / 'dist' / ('dreaminator_%s_%s.ipk' % (VERSION, arch))
+def check(arch, machine, label=None):
+    path = ROOT / 'dist' / ('dreaminator_%s_%s.ipk' % (VERSION, label or arch))
     ar = members(path)
     assert ar['debian-binary'] == b'2.0\n'
     control = files(ar['control.tar.gz'])['control'].decode()
@@ -60,4 +60,4 @@ def check(arch, machine):
 if __name__ == '__main__':
     check('all', 8)                  # EM_MIPS
     check('vuuno4kse', 40)           # EM_ARM
-    check('cortexa7hf-vfp', 40)     # EM_ARM (Zgemma H8)
+    check('cortexa7hf-vfp', 40, 'h8')  # EM_ARM (Zgemma H8)

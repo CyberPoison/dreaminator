@@ -2,6 +2,16 @@
 
 All notable changes to Dreaminator are documented in this file. The 0.12.0 and 0.12.1 entries describe development iterations included in 0.12.2, not published releases; 0.12.2 supersedes their language synchronization and mandatory EPGImport behavior.
 
+## [0.12.3] - 2026-12-07
+
+### Added
+- ARMv7 package for Zgemma H8 (`make ipk-h8`, opkg architecture `cortexa7hf-vfp`), built and checked in CI. Not yet verified on a receiver.
+
+### Packages
+- **MIPS (Dreambox DM520 / OpenHDF)**: `dreaminator_0.12.3_all.ipk`
+- **ARMv7 (Vu+ Uno 4K SE / openATV)**: `dreaminator_0.12.3_vuuno4kse.ipk`
+- **ARMv7 (Zgemma H8)**: `dreaminator_0.12.3_h8.ipk`
+
 ## [0.12.2] - 2026-12-05
 
 ### Changed
